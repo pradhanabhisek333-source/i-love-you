@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I LOVE YOU ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+    background: radial-gradient(circle, #ffb6d9, #ff4f91, #710039);
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+h1 {
+    font-size: 38px;
+    text-shadow: 0 0 15px white;
+    margin-bottom: 35px;
+}
+
+.scene {
+    perspective: 800px;
+}
+
+.heart {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    background: #ff003c;
+    transform: rotate(-45deg);
+    animation: heartbeat 1.2s infinite, rotate3d 5s infinite linear;
+    box-shadow: 0 0 35px #ff003c;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: #ff003c;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -60px;
+    left: 0;
+}
+
+.heart::after {
+    left: 60px;
+    top: 0;
+}
+
+@keyframes heartbeat {
+    0%, 100% { scale: 1; }
+    50% { scale: 1.2; }
+}
+
+@keyframes rotate3d {
+    0% { transform: rotateY(0deg) rotate(-45deg); }
+    100% { transform: rotateY(360deg) rotate(-45deg); }
+}
+
+p {
+    margin-top: 80px;
+    font-size: 22px;
+    text-shadow: 0 0 10px white;
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #ff0066;
+    font-size: 16px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>I LOVE YOU ❤️</h1>
+
+<div class="scene">
+    <div class="heart"></div>
+</div>
+
+<p>You are special ❤️</p>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="playMusic()">Play Music 🎵</button>
+
+<script>
+const music = document.getElementById("music");
+
+function playMusic() {
+    music.play();
+}
+</script>
+
+</body>
+</html>
