@@ -1,11 +1,3 @@
-# I LOVE YOU
-# JIN2 · @jin_22ee · 2026. Free for learning and personal projects. See LICENSE.txt.
-# Don't repost it or sell it as your own, and don't use it to train AI models.
-#
-# run:   pip install -r requirements.txt
-#        python i_love_you.py
-# keys:  Space pause · R restart · S screenshot · Esc quit
-
 import json
 import sys
 import time
@@ -290,6 +282,21 @@ def window_size():
 
 def main():
     pygame.init()
+
+    # Background music: keep music.mp3 beside this Python file.
+    music_on = False
+    try:
+        if not pygame.mixer.get_init():
+            pygame.mixer.init()
+        pygame.mixer.music.load(str(HERE / "music.mp3"))
+        pygame.mixer.music.set_volume(0.65)
+        pygame.mixer.music.play(-1)  # -1 means repeat forever
+        music_on = True
+        print("Background music started.")
+    except (pygame.error, FileNotFoundError) as err:
+        print("Music could not start. Put music.mp3 beside this Python file.")
+        print(err)
+
     size = window_size()
     window = pygame.display.set_mode(size)
     pygame.display.set_caption(TITLE)
@@ -308,6 +315,13 @@ def main():
                 t, trail = 0.0, None
             if e.type == pygame.KEYDOWN and e.key == pygame.K_s:
                 pygame.image.save(screen, str(Path(__file__).with_name(f"i_love_you_{int(time.time())}.png")))
+            if e.type == pygame.KEYDOWN and e.key == pygame.K_m:
+                if music_on:
+                    pygame.mixer.music.pause()
+                    music_on = False
+                else:
+                    pygame.mixer.music.unpause()
+                    music_on = True
         dt = clock.tick(30) / 1000
         if not paused or trail is None:
             if not paused:
@@ -320,6 +334,8 @@ def main():
         screen.blit(to_surface(shown), (0, 0))
         y = H - 70
         screen.blit(small.render(SIGN, True, DIM), (64, y - 26))
+        music_label = "music ON · M to mute" if music_on else "music OFF · M to play"
+        screen.blit(small.render(music_label, True, DIM), (64, y + 52))
         screen.blit(small.render(f"languages {info.get('languages', N)}   phrases {info.get('phrases', 0)}", True, DIM), (64, y))
         screen.blit(small.render(f"letters {count:05,d}", True, DIM), (64, y + 26))
         tt = small.render(f"{'●' if int(t * 2) % 2 == 0 else ' '} t {t:05.2f}s", True, PINK)
